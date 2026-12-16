@@ -20,14 +20,9 @@ This is a significant improvement over Newton-Muon ([PR #281](https://github.com
 
 ## Reproduction
 
-Hardware: `8×H100 80GB HBM3`; PyTorch `2.11.0+cu128` (CUDA 12.8). Script: `train_gpt.py` (SHA256 `ae9edb4d7053f461f64fc313da7bcbcd4ffb0e7d8171c34e70aab05ba73c7e8e`).
+Hardware: `8×H100 80GB HBM3`; PyTorch `2.11.0+cu128` (CUDA 12.8). Script: `records/track_3_optimization/train_gpt_simple.py` (SHA256 `f746d51961c2eda0d166f14221b11538af6801cea89421409fdfd7336a76cfee`).
 
 ```bash
 python data/cached_fineweb10B.py 20
-for seed in 0 1 2 3 4 5 6; do
-  mkdir -p "logs/kfac-muon/seed$seed"
-  torchrun --standalone --nproc-per-node=8 \
-    records/track_3_optimization/results/20261209_kfac_muon_3100/train_gpt.py \
-    --seed "$seed" --name "kfac-muon-seed$seed" --out-dir "logs/kfac-muon/seed$seed"
-done
+torchrun --standalone --nproc-per-node=8 records/track_3_optimization/train_gpt_simple.py 8
 ```
