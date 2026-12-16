@@ -21,13 +21,13 @@ This is a significant improvement over Newton-Muon ([PR #281](https://github.com
 
 ## Reproduction
 
-Hardware: `8×H100 80GB HBM3`; PyTorch `2.11.0+cu128` (CUDA 12.8). Script: `train_kfac_maxentslop.py` (SHA256 `aa9f42b2d40da6afd96b7bd1c732dcd56556d521dd51126417ffe1a411ffad9e`).
+Hardware: `8×H100 80GB HBM3`; PyTorch `2.11.0+cu128` (CUDA 12.8). Script: `records/track_3_optimization/results/20260921_muon_maxentslop_3060/train_gpt_muon_maxentslop.py` (SHA256 `80c565a948a872bbcfb295daca539d5813bb24d78b325d24d9565c6e377f7424`).
 
 ```bash
 python data/cached_fineweb10B.py 20
 for seed in 0 1 2; do
   torchrun --standalone --nproc-per-node=8 \
-    records/track_3_optimization/results/20261209_kfac_maxentslop_2925/train_kfac_maxentslop.py \
+    records/track_3_optimization/results/20260921_muon_maxentslop_3060/train_gpt_muon_maxentslop.py \
     --seed "$seed" --train_steps 3060
 done
 ```
