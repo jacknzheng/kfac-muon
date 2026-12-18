@@ -21,13 +21,13 @@ In this submission we use $p = 0.25$ as a softer preconditioner (the square root
 
 ## Reproduction
 
-Hardware: `8×H100 80GB HBM3`; PyTorch `2.11.0+cu128` (CUDA 12.8). Script: `records/track_3_optimization/results/20260921_muon_maxentslop_3060/train_gpt_muon_maxentslop.py` (SHA256 `80c565a948a872bbcfb295daca539d5813bb24d78b325d24d9565c6e377f7424`).
+Hardware: `8×H100 80GB HBM3`; PyTorch `2.11.0+cu128` (CUDA 12.8). Script: `records/track_3_optimization/results/20261209_kfac_maxentslop_2925/train_gpt_kfac_maxentslop.py` (SHA256 `828147df5863289fdd695930eb8b845babbe5bbb45a46b1c18365e54fcd318a3`).
 
 ```bash
 python data/cached_fineweb10B.py 20
 for seed in 0 1 2; do
   torchrun --standalone --nproc-per-node=8 \
-    records/track_3_optimization/results/20260921_muon_maxentslop_3060/train_gpt_muon_maxentslop.py \
+    records/track_3_optimization/results/20261209_kfac_maxentslop_2925/train_gpt_kfac_maxentslop.py \
     --seed "$seed" --train_steps 3060
 done
 ```
