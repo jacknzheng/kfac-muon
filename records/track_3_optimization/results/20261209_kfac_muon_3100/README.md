@@ -20,9 +20,9 @@ In this submission we use $p = 0.25$ as a softer preconditioner (the square root
 
 ## Reproduction
 
-Hardware: `8×H100 80GB HBM3`; PyTorch `2.11.0+cu128` (CUDA 12.8). Script: `records/track_3_optimization/train_gpt_simple.py` (SHA256 `f746d51961c2eda0d166f14221b11538af6801cea89421409fdfd7336a76cfee`).
+Hardware: `8×H100 80GB HBM3`; PyTorch `2.11.0+cu128` (CUDA 12.8). Script: `records/track_3_optimization/results/20261209_kfac_muon_3100/train_gpt_kfac_muon.py` (SHA256 `1e3e37161423974f726fcb5ba4a72bb48aac0a394ffb472faee15e8b49b0f5e5`).
 
 ```bash
 python data/cached_fineweb10B.py 20
-torchrun --standalone --nproc-per-node=8 records/track_3_optimization/train_gpt_simple.py 8
+torchrun --standalone --nproc-per-node=8 records/track_3_optimization/results/20261209_kfac_muon_3100/train_gpt_kfac_muon.py 8
 ```
