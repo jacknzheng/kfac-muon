@@ -13,7 +13,7 @@ Eight runs trained on the 3,100-step schedule give mean validation loss **3.2784
 **Theoretical note ($p = 0.5$ inner and outer):** In coordinates whitened by the K-FAC input-activation and output-gradient covariances $A = \mathbb{E}[aa^\top]$ and $S = \mathbb{E}[ss^\top]$, $\tilde{W} = S^{1/2} W A^{1/2}$, the curvature is uniform and running Muon (spectral-norm steepest descent) in whitened feature space yields the exact $p = 0.5$ inner and outer update:
 
 $$
-\Delta W = -\eta \, S^{-1/2} \, \operatorname{msign}\!\left(\operatorname{Momentum}\!\left(S^{-1/2} G A^{-1/2}\right)\right) A^{-1/2}
+\Delta W = -\eta S^{-1/2} \mathrm{msign}\left(\mathrm{Momentum}\left(S^{-1/2} G A^{-1/2}\right)\right) A^{-1/2}
 $$
 
 This is a significant improvement over Newton-Muon ([PR #281](https://github.com/KellerJordan/modded-nanogpt/pull/281)) and extends many of the ideas of steepest descent in feature space bilaterally to both activations and output gradients. The theoretically exact $p = 0.5$ inner and outer version achieves very similar validation loss; unfortunately, we had already run many $p = 0.25$ seeds and ran out of compute credits before doing a full multi-seed run with $p = 0.5$ 😢.
