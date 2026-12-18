@@ -10,13 +10,13 @@ Eight runs trained on the 3,100-step schedule give mean validation loss **3.2784
 - **Outer cooldown-ramped LM preconditioner:** Reuses the same K-FAC eigenbases after the matrix sign to rescale each eigen-direction on each side by `(1 + c * lambda)^(-0.25)`, where `lambda` is the eigenvalue normalized by the factor's mean eigenvalue, then restores the update's original Frobenius norm. `c` is `0` during the first 30% flat-LR phase (930 updates) and ramps linearly to `1` over the 70% cooldown phase.
 - **Hyperparameters & constraints:** Shared hidden-matrix peak LR `0.0275`, weight decay `0.05`; auxiliary AdamW groups, architecture, data, and batch size unchanged from [PR #323](https://github.com/KellerJordan/modded-nanogpt/pull/323).
 
-**Theoretical note ($p = 0.5$ inner and outer):** In coordinates whitened by the K-FAC input-activation and output-gradient covariances $A = \mathbb{E}[aa^\top]$ and $S = \mathbb{E}[ss^\top]$, $\tilde{W} = S^{1/2} W A^{1/2}$, the curvature is uniform and running Muon (spectral-norm steepest descent) in whitened feature space yields the exact $p = 0.5$ inner and outer update:
+**Theoretical note:** We step in whitened feature space: we rotate the gradient/momentum basis into feature space defined by input activations $a$ and output activation gradients $s = \partial \mathcal{L} / \partial y$, and whiten that space using the historical K-FAC covariances $A = \mathbb{E}[aa^\top]$ and $S = \mathbb{E}[ss^\top]$ so that curvature is uniform. The full Fisher-inverse ($p = 0.5$ inner and outer) update is:
 
 $$
 \Delta W = -\eta S^{-1/2} \mathrm{msign}\left(\mathrm{Momentum}\left(S^{-1/2} G A^{-1/2}\right)\right) A^{-1/2}
 $$
 
-This is a significant improvement over Newton-Muon ([PR #281](https://github.com/KellerJordan/modded-nanogpt/pull/281)) and extends many of the ideas of steepest descent in feature space bilaterally to both activations and output gradients. The theoretically exact $p = 0.5$ inner and outer version achieves very similar validation loss; unfortunately, we had already run many $p = 0.25$ seeds and ran out of compute credits before doing a full multi-seed run with $p = 0.5$ 😢.
+In this submission we use $p = 0.25$ as a softer preconditioner (the square root of the inverse Fisher), and our cooldown-ramped outer preconditioner is inspired by spectral annealing from the recent WR PR ([PR #424](https://github.com/KellerJordan/modded-nanogpt/pull/424) by `@jn2clark`). We also tested the full Fisher-inverse ($p = 0.5$ inner and outer) version, which achieves very similar loss (±2–3 millinats better); unfortunately, we had already run many $p = 0.25$ seeds and ran out of compute credits before doing a full multi-seed run with $p = 0.5$ 😢. Overall, this is a significant improvement over Newton-Muon ([PR #281](https://github.com/KellerJordan/modded-nanogpt/pull/281)) and extends many of the ideas of steepest descent in feature space.
 
 ## Reproduction
 
